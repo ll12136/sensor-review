@@ -1,0 +1,237 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>第四章 光电式传感器｜逐页讲解</title><link rel='stylesheet' href='../styles.css'></head><body><header class='topbar'><div class='brand'><span class='logo'>测</span><div><b>自动检测技术与传感器</b><small>逐页讲解 · 离线可用</small></div></div></header><main class='content note-page'><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='03.html'>上一章</a> · <a href='05.html'>下一章</a></nav><article class='card markdown-body'><h1>第四章 光电式传感器</h1>
+<p>2026 年复习课第 29～38 页。例题为配套练习，2025 版独有内容单独注明。</p>
+<p>光照到器件上，可能让电子跑出材料，也可能只改变材料的电阻，还可能直接产生电压。先把这三种现象分清，再算倍增率、转速、光纤接收角和莫尔条纹。</p>
+<h2>光照以后，器件里面发生了什么</h2>
+<p><strong>第 29 页｜先分清光电器件、码盘、光纤和光栅</strong></p>
+<p>光电器件负责把光信号变为电信号；码盘让旋转变成明暗变化或位置编码；光纤负责导光；光栅借助条纹把细小位移变成容易观察的变化。遇到“光”字，不要立刻套同一条公式。</p>
+<p><strong>第 30 页｜三种光电效应</strong></p>
+<table>
+<thead>
+<tr>
+<th>按课件分类</th>
+<th>光照后发生了什么</th>
+<th>典型器件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外光电效应（光电发射）</td>
+<td>电子逸出材料表面</td>
+<td>光电管、光电倍增管</td>
+</tr>
+<tr>
+<td>内光电效应（这里特指光电导）</td>
+<td>材料内部载流子状况改变，电阻率改变</td>
+<td>光敏电阻</td>
+</tr>
+<tr>
+<td>阻挡层光电效应（光生伏特）</td>
+<td>结区分离光生载流子，可产生有方向的电动势</td>
+<td>光敏二极管、光敏晶体管、光电池</td>
+</tr>
+</tbody>
+</table>
+<p><strong>记忆：跑出去、改电阻、出电势。</strong> 有些教材把光电导和光伏统称为广义内光电效应。本课件分三行讲，做分类题就按这三行写。</p>
+<p><strong>第 31 页｜光太弱和频率太低，是同一件事吗？</strong></p>
+<p>不是。想象每个光子都带着一份能量。<strong>能不能打出电子，先看单个光子的能量够不够；越过门槛后，在频率和收集条件相同的情况下，光越强通常意味着每秒打出的电子越多。</strong></p>
+<p>$$<br />
+E_{k,\max}=hf-A_0,\qquad f_0=\frac{A_0}{h},\qquad \lambda_0=\frac{c}{f_0}<br />
+$$</p>
+<p>$h$ 为普朗克常数，$f$ 为光频率，$A_0$ 为逸出功。$f_0$ 是最低频率，叫红限频率；$\lambda_0$ 是最长波长，叫红限波长。$f&lt;f_0$ 或 $\lambda&gt;\lambda_0$ 时，普通单光子光电效应不会发生；恰好达到阈值时最大初动能为零。</p>
+<p><strong>例 1｜为什么更亮的红光也不一定有用？</strong> 某材料红限波长为 600 nm。用 650 nm 和 450 nm 两种光照射。</p>
+<ol>
+<li>波长越长，频率越低。650 nm 大于 600 nm，单个光子能量不足，单纯增大光强不能跨过门槛。</li>
+<li>450 nm 小于 600 nm，能使电子逸出。光强增加通常使光电流增大，但不会提高同一频率下的最大初动能。</li>
+<li>若问红限频率，先换单位 $600\ \mathrm{nm}=6.00\times10^{-7}$ m，再算 $f_0=(3.00\times10^8)/(6.00\times10^{-7})=$ <strong>$5.00\times10^{14}$ Hz</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>example：</strong> - 给的是逸出功，怎么求红限波长？<br />
+用电子伏特和纳米时可用 $hc\approx1240\ \mathrm{eV\cdot nm}$。若 $A_0=2.48$ eV，则 $\lambda_0=1240/2.48=500$ nm。若改用焦耳，就必须使用相应的 SI 制常数，不能把 eV 直接当 J。</p>
+</blockquote>
+<p><strong>第 32 页｜光电倍增管为什么能放大微弱光电流？</strong></p>
+<p>光电阴极先发射电子，电子在电场中加速，撞上第一级倍增极，释放多个二次电子；这些电子再撞下一级，阳极收集最终电子。组成可背成<strong>光电阴极＋若干倍增极＋阳极</strong>。</p>
+<p>每一级的二次电子发射系数 $\sigma=$ 二次发射电子数 ÷ 入射电子数。若有 $n$ 个倍增极且每级系数相同，理想倍增率为 $M=\sigma^n$。若每级不同，就把每级系数连乘。</p>
+<p><strong>例 2｜四级、每级 3 倍。</strong> 阴极电流 2 nA，求理想阳极电流。</p>
+<ul>
+<li>每一级都在放大上一级：$3\times3\times3\times3=81$，不是 $3\times4=12$。</li>
+<li>$I_a=MI_k=81\times2=162$ nA，即 <strong>0.162 μA</strong>。只数倍增极，不给阴极和阳极各加一级。</li>
+</ul>
+<p><strong>第 33 页｜光敏电阻：越亮，电阻通常越小</strong></p>
+<p>无光时暗电阻大，电流小；受光后导电能力增强，亮电阻小。<strong>电阻变小，不代表你测到的分压一定变小</strong>，要先看光敏电阻接在上面还是下面。</p>
+<p><strong>例 3｜光敏电阻分压。</strong> 5 V 电源，上面是光敏电阻，下面是 10 kΩ 固定电阻接地，读中点对地电压。暗时光敏电阻 90 kΩ，亮时为 10 kΩ。</p>
+<ol>
+<li>量的是下方固定电阻的电压，因此 $U_o=5\times10/(R_{\text{光}}+10)$，这里两个电阻都用 kΩ。</li>
+<li>暗时 $5\times10/(90+10)=0.5$ V，亮时 $5\times10/(10+10)=2.5$ V。光越强，本接法的中点电压越高。</li>
+<li>若把两只电阻上下交换，分子变成光敏电阻，电压变化方向就会反过来。</li>
+</ol>
+<p><strong>第 34 页｜光敏二极管：为什么图里反向接？</strong></p>
+<p>结构核心是 PN 结。常用检测电路加反向偏压；光照产生电子和空穴，结区电场使其分离，形成随光照变化的光电流。考试问“通常处于什么状态”，按图答<strong>反向偏置</strong>。不要写成“所有光电二极管必须反偏”，它也可以在零偏光伏模式工作。</p>
+<p><strong>第 35 页｜光电池：不靠外加偏压也可以供电</strong></p>
+<p>光电池是大面积 PN 结，直接把光能转成电能。按课件图，受光时 <strong>P 区为正，N 区为负</strong>。开路时可以测电压；接上负载后才能向负载供电。光敏电阻是电阻发生变化，不能把它当作自行供电的光电池。</p>
+<h2>码盘：把计数值变成转速</h2>
+<p><strong>第 36 页｜脉冲式光电传感器</strong></p>
+<p>光源和接收器之间有一个带缺口的转盘。透光、遮光交替，整形电路输出高低两个状态。计数器记录一定时间内的脉冲数。只要知道一圈有几个脉冲，就能求转速。</p>
+<p><img src="../assets/%E4%BC%A0%E6%84%9F%E5%99%A804-%E5%80%8D%E5%A2%9E%E4%B8%8E%E8%AE%A1%E6%95%B0.png" alt="传感器04-倍增与计数.png" /></p>
+<p>$$<br />
+C=\frac{ZTN}{60},\qquad N=\frac{60C}{ZT}<br />
+$$</p>
+<p>$C$ 是在计数时间 $T$ 内数到的脉冲总数，不是频率。$Z$ 是每转有效脉冲数，课件中每个缺口产生一个脉冲，所以等于缺口数；$T$ 用秒，$N$ 用 r/min。和上章电涡流测速一样，先用 $f=C/T$ 求频率，再算 $N=60f/Z$。</p>
+<p><strong>例 4｜两种问法都要会。</strong> 调制盘有 12 个缺口，0.5 s 内记录了 90 个脉冲。</p>
+<ul>
+<li>求转速：$90/0.5=180$ Hz；$180/12=15$ 转/秒；$15\times60=$ <strong>900 r/min</strong>。</li>
+<li>反过来，900 r/min 持续 2 s，应数到多少脉冲？先除以 60，得每秒 15 圈；再算 $15\times2\times12=$ <strong>360 个</strong>。</li>
+<li>若只问这 90 个脉冲表示几圈，不用时间，直接 $90/12=7.5$ 圈。</li>
+</ul>
+<blockquote>
+<p><strong>info：</strong> - 2025 版第 37 页补充：绝对式码盘的“位”和“格”不要混<br />
+若 $n$ 位二进制码盘均匀用满所有码字，共有 $2^n$ 个位置，每格角度为 $360^\circ/2^n$。6 位对应 64 个位置，每格 5.625°。普通二进制 010010 对应 $16+2=18$；若规定从编码 0、0° 起正向计数，则编码 18 对应 101.25°。绝对式码盘看的是位置码，脉冲式测速看的是一段时间内经过多少个缺口。</p>
+</blockquote>
+<h2>光纤与光栅：两种不同的角度题</h2>
+<p><strong>第 37 页｜数值孔径 NA 与最大接收角</strong></p>
+<p>纤芯折射率 $n_1$ 大于包层折射率 $n_2$。光从纤芯射向包层，在界面上对法线的入射角大于临界角，才会发生全反射。课件画的 $\theta_i$ 是光在外面进入纤端时相对<strong>光纤轴线</strong>的最大半角，和内部临界角不是同一个角。</p>
+<p>$$<br />
+\mathrm{NA}=n_0\sin\theta_i=\sqrt{n_1^2-n_2^2}<br />
+$$</p>
+<p>在空气中 $n_0\approx1$。先求 NA，再求 $\theta_i=\arcsin(\mathrm{NA})$。题目问“接收锥的全角、张角”才乘 2。数值孔径越大，通常越易耦合入光；对多模光纤，模式色散也可能加重。</p>
+<p><strong>例 5｜纤芯 1.50，包层 1.48，外界为空气。求 NA、最大接收半角、接收全角。</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>在计算器上做什么</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平方</td>
+<td>分别算 1.50² 和 1.48²</td>
+<td>2.2500、2.1904</td>
+</tr>
+<tr>
+<td>相减再开方</td>
+<td>√(2.2500 − 2.1904)</td>
+<td>NA ≈ 0.24413，无单位</td>
+</tr>
+<tr>
+<td>反正弦</td>
+<td>调成 DEG，按 SHIFT → sin，输入 0.24413</td>
+<td>半角约 14.13°</td>
+</tr>
+<tr>
+<td>乘 2</td>
+<td>14.13 × 2</td>
+<td>全角约 28.26°</td>
+</tr>
+</tbody>
+</table>
+<p>如果得到 0.02，说明只做了 $1.50-1.48$，漏掉平方和开根；如果得到约 0.247，先看是不是用了弧度模式。计算器上的 $\sin^{-1}$ 在这里表示反正弦，不是 $1/\sin$。</p>
+<p><img src="../assets/%E4%BC%A0%E6%84%9F%E5%99%A804-%E5%85%89%E7%BA%A4%E6%8E%A5%E6%94%B6%E8%A7%92%E4%B8%8E%E8%8E%AB%E5%B0%94%E6%9D%A1%E7%BA%B9.png" alt="传感器04-光纤接收角与莫尔条纹.png" /></p>
+<p><strong>第 38 页｜莫尔条纹间距、放大倍数与位移</strong></p>
+<p>两块栅距相同的光栅叠放，刻线之间有一个很小的夹角 $\theta$。细密的刻线会形成较宽的明暗条纹。令 $W$ 为栅距，$B_H$ 为相邻同类条纹的间距。</p>
+<p>$$<br />
+B_H=\frac{W}{2\sin(\theta/2)}\approx\frac{W}{\theta},\qquad K=\frac{B_H}{W}\approx\frac1\theta<br />
+$$</p>
+<ul>
+<li>精确式用到 $\sin(\theta/2)$，若按角度输入，计算器要在 DEG 模式。</li>
+<li>近似式直接除以 $\theta$，必须先把小角度换为<strong>弧度</strong>：$\theta_{\rm rad}=\theta_{\rm deg}\pi/180$。</li>
+<li>若给每毫米 $m$ 条刻线，则栅距为 $W=1/m$ mm。$W$ 和 $B_H$ 同单位，放大倍数 $K$ 无单位。</li>
+</ul>
+<p><strong>例 6｜50 条/mm，夹角 0.5°，求条纹间距和放大倍数。</strong></p>
+<ol>
+<li>每毫米有 50 个栅距，$W=1/50=0.02$ mm，也就是 20 μm。</li>
+<li>弧度 $\theta=0.5\times\pi/180\approx0.00872665$。</li>
+<li>小角度近似：$B_H\approx0.02/0.00872665\approx$ <strong>2.292 mm</strong>。</li>
+<li>放大倍数 $K=B_H/W\approx2.29183/0.02\approx$ <strong>114.6 倍</strong>。中间结果保留多几位。</li>
+<li>验算：在 DEG 模式按 <strong>0.02 ÷ (2 × sin(0.5 ÷ 2))</strong>，精确结果约 2.29184 mm。若算出 0.04 mm，很可能是直接除以 0.5，忘了换弧度。</li>
+</ol>
+<p><strong>例 7｜条纹走了 12 个完整周期，工件走了多远？</strong> 沿用 $W=0.02$ mm，不细分，每个完整条纹周期对应光栅移动一个栅距。实际位移为 $12\times0.02=$ <strong>0.24 mm</strong>。不要乘 2.292 mm，那是放大后的条纹间距，不是工件的位移。</p>
+<p><strong>三条特性怎么答？</strong> 位移放大：小栅距变化转为大条纹移动；误差平均：许多刻线共同形成条纹，减小局部刻线误差的影响；极性对应：在安装方向固定时，条纹移动方向与位移方向有确定关系，运动反向时条纹移动也反向。</p>
+<h2>章末自测</h2>
+<ul>
+<li>[ ] 1. 光电倍增管、光敏电阻和光电池分别对应哪类效应？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 1 题<br />
+依次为外光电效应、内光电效应中的光电导效应、阻挡层光电效应。</p>
+</blockquote>
+<ul>
+<li>[ ] 2. 红限波长为 520 nm，550 nm 的光强增加十倍能否引起普通单光子发射？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 2 题<br />
+不能。550 nm 比红限波长长，频率低于阈值，增大光强并不增加单个光子的能量。</p>
+</blockquote>
+<ul>
+<li>[ ] 3. 红限波长 500 nm，求红限频率。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 3 题<br />
+$500$ nm 换成 $5\times10^{-7}$ m；$f_0=3\times10^8/(5\times10^{-7})=6\times10^{14}$ Hz。</p>
+</blockquote>
+<ul>
+<li>[ ] 4. 倍增管 5 级，每级 4 倍，初始电流 1 nA，理想输出是多少？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 4 题<br />
+$4^5=1024$ 倍。$1024$ nA 等于 $1.024$ μA。不能把 5 级和 4 倍直接相乘。</p>
+</blockquote>
+<ul>
+<li>[ ] 5. 光敏电阻接在分压器下端，上面是固定电阻。照度升高，中点电压如何变化？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 5 题<br />
+下方光敏电阻变小，分到的电压变小，中点电压下降。先看电阻接在哪一端。</p>
+</blockquote>
+<ul>
+<li>[ ] 6. 光敏二极管常用什么偏置？光电池受光时哪一侧为正？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 6 题<br />
+按课件，光敏二极管常反向偏置；光电池 P 区为正，N 区为负。</p>
+</blockquote>
+<ul>
+<li>[ ] 7. 盘有 30 个缺口，0.5 s 数到 450 个脉冲，求转速。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 7 题<br />
+$f=450/0.5=900$ Hz。$N=60\times900/30=1800$ r/min。</p>
+</blockquote>
+<ul>
+<li>[ ] 8. 盘有 20 个缺口，转速为 600 r/min，持续 3 s 预计计数多少？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 8 题<br />
+$600/60=10$ 转/秒；$10\times3\times20=600$ 个脉冲。</p>
+</blockquote>
+<ul>
+<li>[ ] 9. 纤芯折射率 1.50，包层 1.44，求空气中的 NA 和接收全角。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 9 题<br />
+$\sqrt{1.50^2-1.44^2}=\sqrt{0.1764}=0.42$。半角 $\arcsin(0.42)\approx24.83^\circ$，全角约 49.67°，按未舍入的半角算。</p>
+</blockquote>
+<ul>
+<li>[ ] 10. 光栅每毫米 100 条，栅距是多少？移动 25 个完整周期，实际位移多少？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 10 题<br />
+$W=1/100=0.01$ mm，即 10 μm。位移 $25W=0.25$ mm。</p>
+</blockquote>
+<ul>
+<li>[ ] 11. $W=0.02$ mm，夹角 1°，用小角度近似求条纹间距和放大倍数。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 11 题<br />
+先换算 $1^\circ=\pi/180\approx0.0174533$ rad。$B_H\approx0.02/0.0174533=1.146$ mm，$K\approx57.3$ 倍。</p>
+</blockquote>
+<ul>
+<li>[ ] 12. 莫尔条纹有什么特性？若夹角减半且仍满足小角近似，条纹间距如何变？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 12 题<br />
+位移放大、误差平均、极性对应。因 $B_H\approx W/\theta$，栅距不变而夹角减半时，条纹间距约变为原来的 2 倍。</p>
+</blockquote>
+<hr />
+<p>← 第三章 变阻抗式传感器</p>
+</article><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='03.html'>上一章</a> · <a href='05.html'>下一章</a></nav></main><footer>逐页讲解依据本机复习课件整理；本页不包含账号信息。</footer></body></html>

@@ -1,0 +1,243 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>第二章 电阻式传感器｜逐页讲解</title><link rel='stylesheet' href='../styles.css'></head><body><header class='topbar'><div class='brand'><span class='logo'>测</span><div><b>自动检测技术与传感器</b><small>逐页讲解 · 离线可用</small></div></div></header><main class='content note-page'><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='01.html'>上一章</a> · <a href='03.html'>下一章</a></nav><article class='card markdown-body'><h1>第二章 电阻式传感器</h1>
+<p>2026 年复习课第 14～18 页。例题为配套练习，2025 版独有内容单独注明。</p>
+<p>把一本书放在电子秤上，单片机读到的是电压，为什么能显示重量？这章就沿着这条线学：<strong>力让梁弯曲 → 应变片发生形变 → 电阻改变 → 电桥输出电压 → 标定后显示重量。</strong></p>
+<h2>应变片：从长度变化算出电阻变化</h2>
+<p><strong>第 14 页｜应变式和压阻式，区别在哪里？</strong></p>
+<p>两者最后都表现为电阻变化。区分它们，先看电阻公式 $R=\rho L/S$：$\rho$ 是电阻率，$L$ 是导体长度，$S$ 是横截面积。</p>
+<table>
+<thead>
+<tr>
+<th>老师列出的类型</th>
+<th>电阻为什么变</th>
+<th>典型器件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金属应变式</td>
+<td>受拉后变长、变细，几何尺寸变化起主要作用</td>
+<td>粘在弹性梁上的金属应变片</td>
+</tr>
+<tr>
+<td>半导体压阻式</td>
+<td>应力使材料电阻率显著变化</td>
+<td>硅压阻式压力传感器</td>
+</tr>
+</tbody>
+</table>
+<p><strong>简答写法：</strong> 金属电阻丝受到机械形变时，其电阻值随形变而发生变化，这种现象称为电阻应变效应。半导体材料受应力作用而引起电阻率变化的现象称为压阻效应。</p>
+<p><strong>第 15 页｜灵敏系数 $k$ 怎么用？</strong></p>
+<p>设应变片原长为 $L$，受力后长度改变量为 $\Delta L$；初始电阻为 $R$，变化量为 $\Delta R$。拉伸取正，压缩取负。</p>
+<p>$$<br />
+\varepsilon=\frac{\Delta L}{L},\qquad k=\frac{\Delta R/R}{\varepsilon}<br />
+$$</p>
+<p>把式子翻过来，就得到做题最常用的两步：</p>
+<ol>
+<li>先算<strong>电阻相对变化</strong> $r=\Delta R/R=k\varepsilon$。这个数没有单位。</li>
+<li>再算<strong>电阻实际变化</strong> $\Delta R=Rr$。这个数有单位 Ω。新阻值是 $R'=R+\Delta R$。</li>
+</ol>
+<p>课件的 $k_0$ 是电阻丝本身的灵敏系数；忽略电阻率变化时 $k_0\approx1+2\mu$，其中 $\mu$ 是泊松比。题目给了成品应变片的 $k$，就直接用 $k$，不要再乘一次 $1+2\mu$。</p>
+<blockquote>
+<p><strong>tip：</strong> 看到 με，先把微应变换成纯数<br />
+$1,\mu\varepsilon=10^{-6}$，所以 $100,\mu\varepsilon=100\times10^{-6}=0.0001$。计算器可以直接按 <strong>100 ÷ 1000000</strong>。这里“微”是数量级，和泊松比不是一回事。</p>
+</blockquote>
+<p><strong>例 1｜已知伸长量，求应变。</strong> 原长 50 mm，受拉后伸长 0.005 mm。</p>
+<p>先统一长度单位，再做除法：$\varepsilon=0.005/50=0.0001$。若题目要求写成微应变，再乘 $10^6$，得到 <strong>$100,\mu\varepsilon$</strong>。不要用变形后的 50.005 mm 当分母。</p>
+<p><strong>例 2｜已知应变，求新阻值。</strong> 将刚才的应变作用在 $R=120,\Omega$、$k=2$ 的应变片上。</p>
+<table>
+<thead>
+<tr>
+<th>求什么</th>
+<th>数字从哪来</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应变</td>
+<td>100 ÷ 1000000</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>相对电阻变化</td>
+<td>2 × 0.0001</td>
+<td>0.0002，即 0.02%</td>
+</tr>
+<tr>
+<td>电阻增加量</td>
+<td>120 × 0.0002</td>
+<td>0.024 Ω</td>
+</tr>
+<tr>
+<td>拉伸后的阻值</td>
+<td>120 + 0.024</td>
+<td>120.024 Ω</td>
+</tr>
+</tbody>
+</table>
+<p>若同样大小的应变改为压缩，$\Delta R=-0.024,\Omega$，新阻值是 <strong>119.976 Ω</strong>。题目问“变化量”写带符号的差，不要把新阻值当答案。</p>
+<p><strong>第 16 页｜为什么制成应变片以后，灵敏系数反而变小？</strong></p>
+<p><img src="../assets/%E4%BC%A0%E6%84%9F%E5%99%A802-%E5%BA%94%E5%8F%98%E6%A0%85%E4%B8%8E%E6%8E%A5%E6%A1%A5.png" alt="传感器02-应变栅与接桥.png" /></p>
+<p>先看图 1 左上角：敏感栅像一条来回折返的细线。拉长试件时，长直段主要受纵向拉伸，电阻增大；弯头对横向变形也有响应，而试件横向通常在收缩，抵消了部分增量。这就是<strong>横向效应</strong>。</p>
+<p>考试问“为什么 $k&lt;k_0$”，写两点：①粘结层传递变形存在损失；②敏感栅存在横向效应。可通过减小横向栅段对总电阻的贡献来减弱后者。</p>
+<blockquote>
+<p><strong>info：</strong> - 2025 版第 16～17 页补充：没有加载，电阻为什么也会变？<br />
+一是敏感栅自身的电阻率随温度变，二是试件和应变片的热膨胀不同，产生附加应变。可以把相同的补偿片贴在同材质、不承受被测力的试件上，置于同温环境并接到相邻桥臂。两片共同的温度变化相互抵消。补偿片不是第二片反向受力的工作片，不能因此直接套用差动半桥的 2 倍增益。</p>
+</blockquote>
+<h2>电桥：从电阻变化算出输出电压</h2>
+<p><strong>第 17 页｜单臂、差动半桥、差动全桥怎么选？</strong></p>
+<p>四个电阻分成两条分压支路。没有受力时，两支路中点的电位相等，输出为零。受力后，两个中点的电位拉开，量到的<strong>电位差</strong>就是桥路输出。</p>
+<p><img src="../assets/%E4%BC%A0%E6%84%9F%E5%99%A802-%E4%B8%89%E7%A7%8D%E7%94%B5%E6%A1%A5%E6%80%8E%E4%B9%88%E7%AE%97.png" alt="传感器02-三种电桥怎么算.png" /></p>
+<p>先看哪些桥臂随被测量变化，再看变化方向。下表假设初始四臂等阻、桥路平衡、输出端近似空载，工作片的相对应变量大小相等。$U$ 是供桥电压，$r$ 这里取 $\Delta R/R$ 的大小。</p>
+<table>
+<thead>
+<tr>
+<th>接法</th>
+<th>怎样识别</th>
+<th>输出电压大小</th>
+<th>与单臂相比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单臂</td>
+<td>只有一臂随被测量变</td>
+<td>$U_0\approx Ur/4$</td>
+<td>1 倍</td>
+</tr>
+<tr>
+<td>差动半桥</td>
+<td>相邻两臂一增一减</td>
+<td>$U_0=Ur/2$</td>
+<td>约 2 倍</td>
+</tr>
+<tr>
+<td>差动全桥</td>
+<td>四臂均工作，同号在对臂</td>
+<td>$U_0=Ur$</td>
+<td>约 4 倍</td>
+</tr>
+</tbody>
+</table>
+<p><strong>例 3｜同一组数据，三种桥各输出多少？</strong> 沿用例 2，供桥电压为 5 V。前面得到的 0.024 是 Ω，进公式前要除以 120，得到 $r=0.024/120=0.0002$。也可一步算 $r=k\varepsilon$。</p>
+<ol>
+<li>单臂：$5\times0.0002/4=0.00025$ V，换成毫伏乘 1000，得 <strong>约 0.25 mV</strong>。</li>
+<li>半桥：$5\times0.0002/2=0.00050$ V，即 <strong>0.50 mV</strong>。</li>
+<li>全桥：$5\times0.0002=0.00100$ V，即 <strong>1.00 mV</strong>。</li>
+</ol>
+<p>验算：三项应接近 <strong>1∶2∶4</strong>。如果算出 0.25 V，先查有没有把伏和毫伏弄反。若问极性，必须按题图规定的输出正、负端相减。</p>
+<blockquote>
+<p><strong>example：</strong> - 公式为什么有 1/4？遇到不等臂怎么求？<br />
+按老师第 17 页，D 端接电源正，B 端为零电位，A、C 是上、下两个测量点。两条分压支路分别给出 $V_A=U R_2/(R_1+R_2)$、$V_C=U R_3/(R_4+R_3)$。若规定输出为 $V_A-V_C$，就用前式减后式。</p>
+<p>只有左上臂由 $R$ 变成 $R+\Delta R$，另外三臂为 $R$。此时 $V_A=U/(2+r)$，$V_C=U/2$。对拉伸取输出大小，得到 $Ur/(4+2r)$。当 $r$ 很小时，分母约为 4，因此才有 $Ur/4$。交换输出端只改变符号，不改变大小。</p>
+</blockquote>
+<p><strong>例 4｜反过来求应变。</strong> 差动半桥输出大小为 2 mV，供桥 4 V，$k=2$。</p>
+<ul>
+<li>先换单位：$2\ \mathrm{mV}=0.002\ \mathrm{V}$。</li>
+<li>从半桥式 $U_0=Uk\varepsilon/2$ 得到 $\varepsilon=2U_0/(Uk)$。</li>
+<li>计算器按 <strong>2 × 0.002 ÷ (4 × 2) × 1000000</strong>，得到 <strong>$500,\mu\varepsilon$</strong>。最前面的 2 来自半桥，括号里的 2 是灵敏系数。</li>
+</ul>
+<h2>电子秤：看受力图接线</h2>
+<p><strong>第 18 页｜哪些片接相邻，哪些片接对角？</strong></p>
+<p>回到第 16 页下方的组合图，按左下那根<strong>左端固定、右端向下受力</strong>的悬臂梁判断：</p>
+<ol>
+<li>上表面被拉长，$R_1$、$R_4$ 增大；下表面被压短，$R_2$、$R_3$ 减小。</li>
+<li>先在四片旁写出正负号。令两个“增”占一条对角线，两个“减”占另一条对角线。</li>
+<li>顺时针检查四臂，应当是“增、减、增、减”。同向改变的片接在对臂，反向改变的片接在邻臂，机械应变产生的电压才会相加。</li>
+</ol>
+<p><strong>第 17 页的通用桥图与第 18 页的贴片编号不同。</strong> 第 18 页桥图左上是 $R_1$，右上是 $R_3$，右下是 $R_4$，左下是 $R_2$。考试重画时按受力符号接，不要背成“编号连续就相邻”。</p>
+<p><strong>例 5｜用称重标定数据反求重量。</strong> 已扣除空载输出。放上 5 kg 砝码时输出 1.00 mV，未知物体输出 0.64 mV，假设处于线性区。</p>
+<p>每千克对应 $1.00/5=0.20$ mV。未知质量 $m=0.64/0.20=$ <strong>3.2 kg</strong>。如果没有扣除空载输出，必须先把两次读数分别减掉空载值。</p>
+<blockquote>
+<p><strong>tip：</strong> 简答题：差动全桥有什么好处？<br />
+在匹配和正确接线的条件下，提高输出灵敏度；抵消各臂相同的温度影响；对称差动还能减小单臂桥的非线性。若四个电阻都按同一比例增大，两个分压比不变，输出仍是零。</p>
+</blockquote>
+<h2>章末自测</h2>
+<p>先在纸上写出算式，再点开答案。算桥路题时，第一行先把 με 变成纯数。</p>
+<ul>
+<li>[ ] 1. 金属丝受拉时，长度和横截面积分别怎么变？假设电阻率不变，电阻呢？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 1 题<br />
+长度增加、横截面积减小。由 $R=\rho L/S$ 可知电阻增大。</p>
+</blockquote>
+<ul>
+<li>[ ] 2. 半导体压阻片主要利用几何尺寸变化，还是电阻率变化？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 2 题<br />
+主要利用应力引起的电阻率变化。</p>
+</blockquote>
+<ul>
+<li>[ ] 3. 写出成品应变片灵敏系数小于电阻丝灵敏系数的两个原因。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 3 题<br />
+粘结层传递应变有损失；敏感栅产生横向效应。</p>
+</blockquote>
+<ul>
+<li>[ ] 4. $250,\mu\varepsilon$ 换成纯数是多少？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 4 题<br />
+$250\times10^{-6}=0.00025$。不是 0.025。</p>
+</blockquote>
+<ul>
+<li>[ ] 5. 原长 80 mm，拉长 0.016 mm，求微应变。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 5 题<br />
+$0.016/80=0.0002$，再乘 $10^6$，得 $200,\mu\varepsilon$。</p>
+</blockquote>
+<ul>
+<li>[ ] 6. $R=350,\Omega$、$k=2$，受压 $200,\mu\varepsilon$，求电阻变化量及新阻值。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 6 题<br />
+$r=2\times(-200)\times10^{-6}=-0.0004$。$\Delta R=350\times(-0.0004)=-0.14,\Omega$。新阻值为 349.86 Ω。</p>
+</blockquote>
+<ul>
+<li>[ ] 7. 供桥 10 V，电阻相对变化量大小为 0.0004，求单臂、差动半桥、差动全桥输出大小。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 7 题<br />
+全桥 $10\times0.0004=0.004$ V，即 4 mV。半桥为 2 mV，单臂约 1 mV。按题目顺序写约 1、2、4 mV。</p>
+</blockquote>
+<ul>
+<li>[ ] 8. 差动全桥供电 5 V，输出 3 mV，$k=2$，求应变大小。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 8 题<br />
+$\varepsilon=0.003/(5\times2)=0.0003=300,\mu\varepsilon$。全桥不再乘 2 或 4。</p>
+</blockquote>
+<ul>
+<li>[ ] 9. 两片阻值相同、均受等量拉伸，接在相邻桥臂上，一定比单臂灵敏吗？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 9 题<br />
+不一定。理想等臂情况下相邻两臂同向等量变化会抵消。若要信号相加，可置于对臂，或让相邻两片一拉一压。</p>
+</blockquote>
+<ul>
+<li>[ ] 10. 第 18 页的 $R_1$ 应与哪一片在对臂？依据是什么？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 10 题<br />
+与 $R_4$ 在对臂，二者都在上表面，均受拉、阻值增大。</p>
+</blockquote>
+<ul>
+<li>[ ] 11. 一片工作、一片只做温度补偿，能直接用差动半桥的 $Ur/2$ 吗？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 11 题<br />
+不能。补偿片不承受反向机械应变；理想温度抵消后，机械信号仍只有一片贡献。</p>
+</blockquote>
+<ul>
+<li>[ ] 12. 空载读数 0.1 mV，放 4 kg 砝码读 0.9 mV，未知物读 0.7 mV。线性区内质量是多少？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 12 题<br />
+两次都扣零点：已知净输出 0.8 mV，未知净输出 0.6 mV。$4\times0.6/0.8=3$ kg。</p>
+</blockquote>
+<hr />
+<p>← 第一章 绪论</p>
+</article><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='01.html'>上一章</a> · <a href='03.html'>下一章</a></nav></main><footer>逐页讲解依据本机复习课件整理；本页不包含账号信息。</footer></body></html>

@@ -1,0 +1,732 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>第一章 绪论｜逐页讲解</title><link rel='stylesheet' href='../styles.css'></head><body><header class='topbar'><div class='brand'><span class='logo'>测</span><div><b>自动检测技术与传感器</b><small>逐页讲解 · 离线可用</small></div></div></header><main class='content note-page'><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='02.html'>下一章</a></nav><article class='card markdown-body'><h1>第一章 绪论</h1>
+<p>2026 年复习课第 1～13 页。先看传感器怎样把物理量变成电信号，再用一组测量数据判断它测得怎么样。例题是配套练习，不是老师原题。</p>
+<h2>传感器的组成与分类</h2>
+<p><strong>第 1 页｜本章要解决的问题。</strong> 电子秤为什么能把重量显示成数字？同一个物体称了几次，读数为什么不一样？换一台秤，怎样比较它们的性能？标定与校准列在目录中，复习课件没有单独展开。</p>
+<p><strong>第 2 页｜传感器的组成</strong></p>
+<p><strong>敏感元件 → 转换元件 → 转换电路</strong>，需要时由辅助电源供电。敏感元件直接感受被测量，输出与它有确定关系的物理量；转换元件把它转成电参数等信号；转换电路再给出便于采集的电量。</p>
+<p>用电子秤记：重量使弹性梁变形 → 应变片电阻改变 → 电桥输出电压。问“谁直接感受力”答弹性梁，问“谁把应变变成电阻变化”答应变片。</p>
+<p><strong>第 3 页｜两种分类依据</strong></p>
+<ul>
+<li>按构成原理：结构型依靠结构参数变化，物性型依靠材料物理性质变化。平板电容 $C=\varepsilon A/d$，改变间距 $d$ 就是结构变化。</li>
+<li>按能量关系：能量控制型需要外部激励；能量转换型把输入能量直接转为电能。判断的是传感元件，不是显示屏是否用电。</li>
+</ul>
+<p><strong>第 4 页｜常见器件怎么归类</strong></p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>老师列举的器件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构型</td>
+<td>应变片、电感式、差动变压器、电容式、涡流式、光栅、光纤、磁电式</td>
+</tr>
+<tr>
+<td>物性型</td>
+<td>压阻片、光电管、光敏电阻、光电池、霍尔式、压电式、热电阻、热电偶</td>
+</tr>
+<tr>
+<td>能量控制型</td>
+<td>应变片、压阻片、电感式、差动变压器、电容式、涡流式、热电阻</td>
+</tr>
+<tr>
+<td>能量转换型</td>
+<td>光电管、光敏电阻、光电池、磁电式、霍尔式、压电式、热电偶</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>warning：</strong> 课件和工程口径要分开<br />
+第 4 页把光敏电阻、霍尔式等列入能量转换型。实际光敏电阻读出通常需激励，普通霍尔元件需要控制电流，光电管也常用外加电压。考试分类建议向老师确认。特别区分应变片与压阻片、热电阻与热电偶。</p>
+</blockquote>
+<h2>测量误差与数据处理</h2>
+<p><strong>第 5 页｜先认误差性质，再选分母</strong></p>
+<p>真值为 25 ℃，总读成 27 ℃，先查系统偏差；在 25 ℃附近无规律波动，考虑随机误差；突然读出 78.6 ℃，先核查记录和测量条件，不能仅凭观感删除。</p>
+<table>
+<thead>
+<tr>
+<th>性质</th>
+<th>特点</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统误差</td>
+<td>固定或按规律变化</td>
+<td>校准、修正、补偿</td>
+</tr>
+<tr>
+<td>随机误差</td>
+<td>单次大小和方向不可预知</td>
+<td>独立重复测量取平均，减小均值的波动</td>
+</tr>
+<tr>
+<td>粗大误差</td>
+<td>显著超出合理范围</td>
+<td>查原因，按准则判别后剔除</td>
+</tr>
+</tbody>
+</table>
+<p>设读数为 $x$，参考值为 $x_0$，量程跨度 $x_{FS}=x_{\max}-x_{\min}$。</p>
+<ul>
+<li>绝对误差 $\Delta x=x-x_0$，可负、有单位。</li>
+<li>相对误差 $\delta=\Delta x/x_0\times100%$，参考值为零时不能这样算。</li>
+<li>满度误差 $\gamma=\Delta x/x_{FS}\times100%$。评价整台仪表时看全量程最大绝对误差的大小。</li>
+</ul>
+<p><strong>例 1｜三种误差</strong>　0～100 V 电压表测 50 V，示值 52 V。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+绝对误差 $52-50=+2$ V；相对误差 $2/50=4%$；满度误差 $2/100=2%$。分子相同，分母分别是真值和量程跨度。</p>
+</blockquote>
+<p><strong>例 2｜精度等级（拓展）</strong>　0～200 V、0.5 级表，按量程跨度规定精度。测 20 V 时最大相对误差的大小是多少？</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+最大允许误差为 $\pm200\times0.5%=\pm1$ V。测 20 V 时最大相对误差的大小为 $1/20=5%$，不是 0.5%。</p>
+</blockquote>
+<p><strong>第 6 页｜平均值、残差、样本标准差</strong></p>
+<p>等精度重复测量，先求平均，再算每次偏离平均值多少：<br />
+$$<br />
+\bar x=\frac{\sum x_i}{n},\qquad v_i=x_i-\bar x,\qquad s=\sqrt{\frac{\sum v_i^2}{n-1}}<br />
+$$<br />
+残差之和应为零（舍入可能产生微小差异）。课件另列已知真误差的均方根 $\sqrt{\sum\delta_i^2/n}$，不要把它的分母套到样本标准差上。数据集中只说明重复测量波动小，不能排除固定偏差。</p>
+<p><strong>例 3｜标准差</strong>　长度数据 10、11、9、10、10 mm。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+均值 $50/5=10$ mm。残差依次为 0、1、−1、0、0 mm，和为零。平方和为 2 mm²。样本标准差 $s=\sqrt{2/(5-1)}=0.707$ mm。</p>
+</blockquote>
+<p><strong>第 7 页｜用 3σ 判别粗大误差</strong></p>
+<p>按课件步骤，找最大 $|v_i|$，若 $|v_i|&gt;3s$，剔除对应数据，<strong>重算平均值和标准差</strong>，循环直至没有坏值。比较的是绝对残差而非原始值；等于阈值不满足严格大于。小样本时该方法可能漏掉异常值。</p>
+<p><strong>例 4｜3σ 剔除</strong>　测量 12 次，其中 11 个 10、1 个 22。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+均值 $(110+22)/12=11$。11 个残差为 −1，另一个为 11。$s=\sqrt{(11+121)/11}=\sqrt{12}$，$3s\approx10.392$。最大绝对残差 11 超过阈值，剔除 22。重算得到均值 10、标准差 0，无其他坏值。</p>
+</blockquote>
+<h2>最小二乘法</h2>
+<p><strong>第 8 页｜为什么要拟合直线？</strong></p>
+<p>同一个传感器的测量点通常不完全在一条直线上。我们希望所有点与直线之间的竖直偏差，平方后加起来尽可能小。若直接相加，正负偏差会抵消。</p>
+<p>$$Q=\sum_i[y_i-(A+Bx_i)]^2$$</p>
+<p><strong>第 9 页｜从原始读数求出 $Y=A+Bx$</strong></p>
+<p>$x$ 是输入，$y$ 是实际输出，$Y$ 是直线预测的输出。$A$ 是截距，$B$ 是斜率。下面这组数据会一直用到第 13 页。</p>
+<p>位移范围为 0～4 mm，额定输出为 1～21 V。每轮先增大输入（正程），再减小输入（反程）。①、②表示两轮校准，反程已按同一输入对齐。<strong>本例规定用每行四个读数的平均值拟合</strong>；若题目只给一列输出，就直接用这一列。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">输入 x / mm</th>
+<th style="text-align:right">正① / V</th>
+<th style="text-align:right">反① / V</th>
+<th style="text-align:right">正② / V</th>
+<th style="text-align:right">反② / V</th>
+<th style="text-align:right">四次均值 / V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.00</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5.75</td>
+<td style="text-align:right">6.20</td>
+<td style="text-align:right">6.05</td>
+<td style="text-align:right">6.40</td>
+<td style="text-align:right">6.10</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10.40</td>
+<td style="text-align:right">11.00</td>
+<td style="text-align:right">10.60</td>
+<td style="text-align:right">11.20</td>
+<td style="text-align:right">10.80</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">15.90</td>
+<td style="text-align:right">16.00</td>
+<td style="text-align:right">16.10</td>
+<td style="text-align:right">16.40</td>
+<td style="text-align:right">16.10</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">21.00</td>
+</tr>
+</tbody>
+</table>
+<p>以输入 2 mm 这一行为例，四个读数是 10.40、11.00、10.60、11.20 V。</p>
+<p>$$<br />
+y=\frac{10.40+11.00+10.60+11.20}{4}=\frac{43.20}{4}=10.80\ \mathrm V<br />
+$$</p>
+<p><strong>第一步：四列，前两列抄，后两列乘，最后竖着加。</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">输入 x</th>
+<th style="text-align:right">实测均值 y</th>
+<th style="text-align:right">x²：第一列乘自己</th>
+<th style="text-align:right">xy：前两列同行相乘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6.10</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6.10</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10.80</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">21.60</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">16.10</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">48.30</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">84.00</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">160</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行是合计，不是第六组数据。拿第 3 行练：第一列 2，第二列 10.80，所以第三列写 $2\times2=4$，第四列写 $2\times10.80=21.60$。</p>
+<p>$\sum$ 就是“把这一列从上到下加起来”。</p>
+<table>
+<thead>
+<tr>
+<th>看到的符号</th>
+<th>在纸上怎么算</th>
+<th style="text-align:right">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$n$</td>
+<td>数数据行，含输入为 0 的行，不含合计行</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>$\sum x$</td>
+<td>0 + 1 + 2 + 3 + 4</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>$\sum y$</td>
+<td>1 + 6.1 + 10.8 + 16.1 + 21</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<td>$\sum x^2$</td>
+<td>0 + 1 + 4 + 9 + 16</td>
+<td style="text-align:right">30</td>
+</tr>
+<tr>
+<td>$\sum xy$</td>
+<td>0 + 6.1 + 21.6 + 48.3 + 84</td>
+<td style="text-align:right">160</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>warning：</strong> 分母里两个平方长得像，结果不一样<br />
+$\sum x^2$ 是<strong>先平方再加</strong>，所以是 30。$(\sum x)^2$ 是<strong>先加再平方</strong>，所以是 $10^2=100$。同理，逐行相乘再加的 160，不等于两列总和相乘的 $10\times55=550$。</p>
+</blockquote>
+<p><strong>第二步：先算斜率 $B$。</strong></p>
+<p>$$<br />
+B=\frac{n\sum xy-(\sum x)(\sum y)}{n\sum x^2-(\sum x)^2}<br />
+$$</p>
+<p>先别一次按完。把分数线上下分开算：</p>
+<ol>
+<li>分子：行数 × 第四列合计 − 第一列合计 × 第二列合计。$5\times160-10\times55=800-550=250$。</li>
+<li>分母：行数 × 第三列合计 − 第一列合计的平方。$5\times30-10^2=150-100=50$。</li>
+<li>分子除以分母：$B=250\div50=5\ \mathrm{V/mm}$。</li>
+</ol>
+<p>计算器一次输入：<strong>(5 × 160 − 10 × 55) ÷ (5 × 30 − 10 × 10)</strong>。两边的括号都要按。分母若等于 0，先检查输入是否全相同，或是否抄错了列。</p>
+<p><strong>第三步：再求截距 $A$，写出直线。</strong></p>
+<p>$$<br />
+A=\frac{\sum y-B\sum x}{n}<br />
+=\frac{55-5\times10}{5}<br />
+=\frac{55-50}{5}=1\ \mathrm V<br />
+$$</p>
+<p>计算器输入：<strong>(55 − 5 × 10) ÷ 5</strong>。乘号前的 5 是上一步算出的斜率，最后除的 5 是行数；这两个 5 只是恰巧相同。</p>
+<p>所以拟合直线是 $\boxed{Y=1+5x}$。如果只问拟合方程，写到这里就可以了。</p>
+<p><img src="../assets/%E6%9C%80%E5%B0%8F%E4%BA%8C%E4%B9%98%E6%B3%95%E5%9B%9B%E5%88%97%E8%A1%A8%E4%B8%8E%E6%8B%9F%E5%90%88%E5%9B%BE.png" alt="最小二乘法四列表与拟合图.png" /></p>
+<p><strong>例 5｜最小二乘直线</strong>　输入 1、2、3、4 mm，对应输出 2、4、5、7 V。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>y</th>
+<th>x²</th>
+<th>xy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td>9</td>
+<td>15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7</td>
+<td>16</td>
+<td>28</td>
+</tr>
+<tr>
+<td>10</td>
+<td>18</td>
+<td>30</td>
+<td>53</td>
+</tr>
+</tbody>
+</table>
+<p>末行为合计。$B=(4\times53-10\times18)/(4\times30-100)=1.6$ V/mm。$A=(18-1.6\times10)/4=0.5$ V。故 $Y=0.5+1.6x$。代入平均输入 2.5 得 4.5，与平均输出一致。</p>
+<p>只连首尾得到 $(7-2)/(4-1)\approx1.67$ V/mm。最小二乘法使用全部点，答案是 1.6 V/mm。</p>
+</blockquote>
+<h2>四个静态指标</h2>
+<p><strong>第 10 页｜线性度：实测值离直线有多远？</strong></p>
+<p>把同一个 $x$ 代回直线，逐行算实际输出与拟合输出的差，取绝对值最大的一个。分母 $Y_{FS}$ 是规定的满量程输出，给了额定范围时取两端之差。本题是 $21-1=20$ V，不是 21 V，也不是 4 mm。</p>
+<p>$$\gamma_L=\pm\frac{\max|y_i-Y_i|}{Y_{FS}}\times100%$$</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">输入 x / mm</th>
+<th style="text-align:right">实测 y / V</th>
+<th style="text-align:right">拟合 Y / V</th>
+<th style="text-align:right">残差 y − Y / V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">1.00</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6.10</td>
+<td style="text-align:right">6.00</td>
+<td style="text-align:right">+0.10</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10.80</td>
+<td style="text-align:right">11.00</td>
+<td style="text-align:right">−0.20</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">16.10</td>
+<td style="text-align:right">16.00</td>
+<td style="text-align:right">+0.10</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">21.00</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>输入 2 mm 时，直线预测 $1+5\times2=11$ V，实测只有 10.80 V。实际减拟合是 −0.20 V，取绝对值后是 0.20 V，恰好是全表最大的。</p>
+<ul>
+<li>按课件，线性度误差为 $\pm(0.20/20)\times100%=\boxed{\pm1%}$。</li>
+<li><strong>为什么叫最小二乘？</strong> 本题残差平方和是 $0^2+0.1^2+(-0.2)^2+0.1^2+0^2=0.06$ V²。它是拟合时要最小化的量，<strong>不是</strong>线性度公式的分子。</li>
+<li><strong>验算两次</strong>：均值点 $(10/5,55/5)=(2,11)$ 在直线上；残差相加 $0+0.1-0.2+0.1+0=0$。手算时中途别太早四舍五入。</li>
+</ul>
+<p><strong>例 6｜线性度</strong>　沿用例 5 的四个点和 $Y=0.5+1.6x$，规定满量程输出为 5 V。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+拟合值依次为 2.1、3.7、5.3、6.9 V；实际减拟合为 −0.1、0.3、−0.3、0.1 V。最大绝对偏差 0.3 V，线性度误差 $\pm0.3/5\times100%=\pm6%$。</p>
+</blockquote>
+<p><strong>第 11 页｜灵敏度：输入每变一个单位，输出变多少？</strong></p>
+<p>输出变化量与输入变化量之比。线性传感器 $S=\Delta y/\Delta x=B$，非线性传感器在工作点处 $S=dy/dx$。有截距时不能直接用 $y/x$。单位写成 V/mm、mV/kPa 等。灵敏度高不等于测得准。</p>
+<p>本例 $Y=1+5x$，所以灵敏度是 <strong>5 V/mm</strong>。这个值表示每移动 1 mm，拟合输出增加 5 V。</p>
+<p><strong>例 7｜线性灵敏度</strong>　压力从 0 变到 100 kPa，输出从 1 变到 5 V。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+$(5-1)/(100-0)=0.04$ V/kPa，即 40 mV/kPa。先扣除 1 V 起始输出。</p>
+</blockquote>
+<p><strong>例 8｜非线性灵敏度</strong>　$y=2x^2+3x+1$，求 $x=2$ 时的灵敏度。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+先求导 $dy/dx=4x+3$，再代入 2，结果为 11，单位为输出单位除以输入单位。</p>
+</blockquote>
+<p><strong>第 12 页｜迟滞：同一轮、同一输入，正反程比较。</strong></p>
+<p>同一次校准中，对同一输入比较上升和下降两个方向的输出。先取最大间距，再按老师课件折半：<br />
+$$\Delta_{H\max}=\max|y_{\text{正}}-y_{\text{反}}|,\qquad\gamma_H=\pm\frac{\Delta_{H\max}}{2Y_{FS}}\times100%$$<br />
+若反行程表按输入从大到小记录，先对齐输入，别直接按行相减。</p>
+<p>回到 2 mm 那一行。第一轮 $11.00-10.40=0.60$ V，第二轮 $11.20-10.60=0.60$ V。全表没有更大的同轮正反差。老师按中线两侧的偏差表示，因此用整段间距的一半：$\pm(0.60/2)/20\times100%=\pm1.5%$。若已给半差，不再折半。</p>
+<p><strong>例 9｜迟滞</strong>　输入 0、1、2、3、4、5。正程读数 0、2、4、6、8、10 V；反程按相同输入顺序重排后为 0、2.1、4.3、6.2、8.1、10 V。满量程输出 10 V。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+逐点绝对差 0、0.1、0.3、0.2、0.1、0 V。最大差在输入 2 处。按第 12 页，$\gamma_H=\pm0.3/(2\times10)\times100%=\pm1.5%$。</p>
+</blockquote>
+<p><strong>第 13 页｜重复性：同一方向、同一输入，跨轮比较。</strong></p>
+<p>同方向多次测量，在每个输入点用最大输出减最小输出。正、反行程分别找最大偏差，再取较大者。课件此处不再折半。<br />
+$$\gamma_R=\pm\frac{\max(\Delta_{R\max1},\Delta_{R\max2})}{Y_{FS}}\times100%$$</p>
+<p>正程最大差在 1 mm：$6.05-5.75=0.30$ V。反程最大差在 3 mm：$16.40-16.00=0.40$ V。选较大的 0.40 V，按课件计算 $\pm0.40/20\times100%=\pm2%$。</p>
+<blockquote>
+<p><strong>example：</strong> - 展开核对每一行的差值（单位 V）<br />
+以下各差值均取绝对值，单位 V。先遮住最后一行，自己找每列最大值。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">输入 / mm</th>
+<th style="text-align:right">均值与拟合</th>
+<th style="text-align:right">正①与反①</th>
+<th style="text-align:right">正②与反②</th>
+<th style="text-align:right">正①与正②</th>
+<th style="text-align:right">反①与反②</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">0.35</td>
+<td style="text-align:right">0.30</td>
+<td style="text-align:right">0.20</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.20</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.30</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.40</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">各列最大</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.30</td>
+<td style="text-align:right">0.40</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p><strong>例 10｜重复性</strong>　正程各输入点三次读数的极差依次为 0、0.2、0.3、0.2、0.1、0 V，其中第三点为 4.0、4.1、4.3 V。反程最大极差 0.2 V，满量程输出 10 V。</p>
+<blockquote>
+<p><strong>success：</strong> - 查看计算过程<br />
+第三点 $4.3-4.0=0.3$ V。正反两个方向最大值取较大者 0.3 V。$\gamma_R=\pm0.3/10\times100%=\pm3%$，不折半。</p>
+</blockquote>
+<p><img src="../assets/%E7%BB%AA%E8%AE%BA%E5%9B%9B%E4%B8%AA%E6%8C%87%E6%A0%87%E5%8F%96%E6%95%B0%E5%9B%BE.png" alt="绪论四个指标取数图.png" /></p>
+<blockquote>
+<p><strong>tip：</strong> 怎么判断是否合格？<br />
+看题目或规格给的是哪一项限值。比如迟滞误差大小为 1.5% FS，要求“不超过 1.5% FS”则合格，要求“严格小于 1.5% FS”则不合格。没有限值不能凭经验判定。只给一条曲线，不能凭空求迟滞和重复性。</p>
+</blockquote>
+<blockquote>
+<p><strong>question：</strong> - 换一组数：4～20 mA 输出，正反最大差 0.32 mA，同向最大差 0.16 mA，分别是多少？<br />
+跨度为 16 mA。迟滞：±0.32 ÷ 2 ÷ 16 × 100% = ±1%；重复性：±0.16 ÷ 16 × 100% = ±1%。结果相同，取法不同。</p>
+</blockquote>
+<h2>章末自测</h2>
+<p>先在纸上写答案，再点开解析。答对再勾选，隔一天重做错题。</p>
+<p><strong>选择题</strong></p>
+<ul>
+<li>[ ] 1. 结构型传感器是？A 热电偶　B 霍尔式　C 电容式　D 压电式</li>
+<li>[ ] 2. 多次测量取平均主要减小什么影响？A 系统误差　B 随机误差　C 粗大误差　D 满度误差</li>
+<li>[ ] 3. 正反行程输出不一致称为？A 线性度　B 灵敏度　C 重复性　D 迟滞</li>
+<li>[ ] 4. 线性传感器的灵敏度等于直线的？A 截距　B 斜率　C 最大值　D 最小值</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 1–4 答案<br />
+C、B、D、B。分别看结构参数、均值波动、测量方向、输出与输入的变化量之比。</p>
+</blockquote>
+<p><strong>判断题</strong></p>
+<ul>
+<li>[ ] 5. 标准差越小，测量结果一定越接近真值。</li>
+<li>[ ] 6. 最小二乘法要求残差平方和最小。</li>
+<li>[ ] 7. 重复性是指正反行程测量结果不一致的程度。</li>
+<li>[ ] 8. 粗大误差剔除后，需要重新计算平均值和标准差。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 5–8 答案<br />
+错、对、错、对。仪表总是多读 2 V，也可能标准差为零；第 7 题描述的是迟滞。</p>
+</blockquote>
+<p><strong>计算题</strong></p>
+<ul>
+<li>[ ] 9. 温度计量程 0～200 ℃，真值 80 ℃，示值 82 ℃。求绝对、相对、满度误差。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 9 题 · 展开计算过程</p>
+<table>
+<thead>
+<tr>
+<th>求什么</th>
+<th>谁减谁，除以谁</th>
+<th>代入与答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绝对误差</td>
+<td>读数 − 参考值，保留正负</td>
+<td>82 − 80 = +2 ℃</td>
+</tr>
+<tr>
+<td>相对误差</td>
+<td>带符号误差 ÷ 参考值</td>
+<td>2 ÷ 80 × 100% = +2.5%</td>
+</tr>
+<tr>
+<td>满度误差</td>
+<td>带符号误差 ÷ 量程跨度</td>
+<td>2 ÷ (200 − 0) × 100% = +1%</td>
+</tr>
+</tbody>
+</table>
+<p>参考值为 0 时不能照算相对误差。</p>
+</blockquote>
+<ul>
+<li>[ ] 10. 长度为 20、21、19、22、18 mm，求均值、残差和样本标准差。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 10 题 · 展开计算过程</p>
+<table>
+<thead>
+<tr>
+<th>测量值 / mm</th>
+<th style="text-align:right">20</th>
+<th style="text-align:right">21</th>
+<th style="text-align:right">19</th>
+<th style="text-align:right">22</th>
+<th style="text-align:right">18</th>
+<th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>残差：读数减平均值 / mm</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>残差平方 / mm²</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">10</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>均值是 $(20+21+19+22+18)/5=20$ mm。残差与绝对误差的区别：前者减样本均值，后者减参考值。</li>
+<li>本题用样本均值代替未知真值，残差之和固定为零，只有 $n-1$ 个独立偏差，所以样本标准差 $s=\sqrt{10/(5-1)}=\sqrt{2.5}\approx1.581$ mm。课件另一式若给定真误差并求其均方根，分母才是 $n$。</li>
+<li>课件第 7 页：比较最大绝对残差和 $3s$。本例 $2\ \mathrm{mm}&lt;3s\approx4.743\ \mathrm{mm}$，按此规则不剔除。<strong>严格大于</strong>才剔除，之后重算均值和标准差再判断；少量数据时未超过阈值不代表一定没有异常。</li>
+</ol>
+</blockquote>
+<ul>
+<li>[ ] 11. 输入 0、1、2、3 mm，输出 1.0、3.1、4.9、7.0 V。满量程输出 6 V。求拟合直线、灵敏度、最大非线性偏差和线性度误差。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 11 题 · 展开计算过程<br />
+每一行先平方输入、再把输入与输出相乘。最后才竖着相加。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">x / mm</th>
+<th style="text-align:right">y / V</th>
+<th style="text-align:right">x² / mm²</th>
+<th style="text-align:right">xy / (mm·V)</th>
+<th style="text-align:right">拟合 Y / V</th>
+<th style="text-align:right">实测减拟合 / V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.0</td>
+<td style="text-align:right">1.03</td>
+<td style="text-align:right">−0.03</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3.1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3.1</td>
+<td style="text-align:right">3.01</td>
+<td style="text-align:right">+0.09</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4.9</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">9.8</td>
+<td style="text-align:right">4.99</td>
+<td style="text-align:right">−0.09</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">7.0</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">21.0</td>
+<td style="text-align:right">6.97</td>
+<td style="text-align:right">+0.03</td>
+</tr>
+<tr>
+<td style="text-align:right">合计</td>
+<td style="text-align:right">16.0</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">33.9</td>
+<td style="text-align:right">16.00</td>
+<td style="text-align:right">0.00</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>输入之和 $\sum x=0+1+2+3=6$；输出之和 $\sum y=1+3.1+4.9+7=16$。</li>
+<li>平方和 $\sum x^2=0+1+4+9=14$；和的平方 $(\sum x)^2=6^2=36$。这两个数不相等。</li>
+<li>乘积和 $\sum xy=0\times1+1\times3.1+2\times4.9+3\times7=33.9$。</li>
+<li>斜率 $B=(4\times33.9-6\times16)/(4\times14-36)=39.6/20=1.98$ V/mm。截距 $A=(16-1.98\times6)/4=1.03$ V。</li>
+<li>拟合输出 $Y=1.03+1.98x$。例如 $x=2$ 时，$Y=4.99$ V，实测减拟合 $4.90-4.99=-0.09$ V。</li>
+<li>四个残差取绝对值后最大为 0.09 V。题目指定满量程输出 6 V，所以线性度误差为 $\pm(0.09/6)\times100%=\pm1.5%$。不要擅自改成拟合跨度 5.94 V。</li>
+</ol>
+<p><strong>验算：</strong> 带截距的最小二乘直线应经过均值点 $(1.5,4)$；残差之和应接近 0。第 8 页的最小二乘法最小化的是残差<strong>平方和</strong>，不是绝对值之和。</p>
+</blockquote>
+<ul>
+<li>[ ] 12. 满量程输出 20 V，最大非线性偏差 0.2 V，正反最大差 0.6 V，正、反程最大重复性偏差分别为 0.3、0.4 V。求三项静态误差。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 12 题 · 展开计算过程<br />
+题干直接给出了三种最大差值，不必再拟合。线性度：±0.2 ÷ 20 × 100% = ±1%；迟滞：±0.6 ÷ 2 ÷ 20 × 100% = ±1.5%；重复性：取 0.3、0.4 中较大的 0.4，±0.4 ÷ 20 × 100% = ±2%。没有输入跨度或拟合斜率，不能由这些条件单独求灵敏度。</p>
+</blockquote>
+<p><strong>错题记录</strong></p>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>第一次错在哪一步</th>
+<th>下次如何检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>原课件</strong>　2026 年复习课 · 2025 年复习课</p>
+<blockquote>
+<p><strong>info：</strong> - 后续章节页码（2026 版）</p>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>章节</th>
+<th>复习时要能回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14–18</td>
+<td>电阻式</td>
+<td>应变片为什么有横向效应？受拉和受压的电阻怎样接桥？</td>
+</tr>
+<tr>
+<td>19–28</td>
+<td>变阻抗式</td>
+<td>相敏整流如何判方向？零点残余电压从哪来？怎样由齿数和频率求转速？</td>
+</tr>
+<tr>
+<td>29–38</td>
+<td>光电式</td>
+<td>三类光电效应有何区别？怎样算光纤数值孔径和莫尔条纹间距？</td>
+</tr>
+<tr>
+<td>39–44</td>
+<td>电动势式</td>
+<td>霍尔不等位电势怎样补偿？压电片串并联怎样改变电荷、电压和电容？</td>
+</tr>
+<tr>
+<td>45–56</td>
+<td>温度检测</td>
+<td>三线制怎样减小引线误差？热电偶冷端不为零时如何查表？</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+</article><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='02.html'>下一章</a></nav></main><footer>逐页讲解依据本机复习课件整理；本页不包含账号信息。</footer></body></html>

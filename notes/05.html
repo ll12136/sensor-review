@@ -1,0 +1,222 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>第五章 电动势式传感器｜逐页讲解</title><link rel='stylesheet' href='../styles.css'></head><body><header class='topbar'><div class='brand'><span class='logo'>测</span><div><b>自动检测技术与传感器</b><small>逐页讲解 · 离线可用</small></div></div></header><main class='content note-page'><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='04.html'>上一章</a> · <a href='06.html'>下一章</a></nav><article class='card markdown-body'><h1>第五章 电动势式传感器</h1>
+<p>2026 年复习课第 39～44 页。例题为配套练习，2025 版独有内容单独注明。</p>
+<p>本章把“电流、磁场、受力”之间的转换串起来：磁电式传感器把运动切割磁通变成电压，霍尔元件把电流和磁场变成横向电压，压电元件把力变成电荷或电压。计算时先辨认输入量、输出量和等效模型，再检查方向、单位与极性。</p>
+<h2>电动势式传感器总览</h2>
+<p><strong>第 39 页｜本章考点地图：磁电、霍尔、压电</strong></p>
+<p>电动势式传感器的共同点是：被测量变化时，器件内部出现电动势或电荷变化，可以直接形成电信号。</p>
+<table>
+<thead>
+<tr>
+<th>课件分块</th>
+<th>输入</th>
+<th>输出</th>
+<th>先记住的关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁电式</td>
+<td>线圈与磁场的相对运动、磁通变化</td>
+<td>感应电动势</td>
+<td>$e=-N\mathrm d\Phi/\mathrm dt$</td>
+</tr>
+<tr>
+<td>霍尔式</td>
+<td>控制电流 $I$ 与垂直磁感应强度 $B_\perp$</td>
+<td>霍尔电势 $U_H$</td>
+<td>电流、磁场、电势方向两两垂直</td>
+</tr>
+<tr>
+<td>压电式</td>
+<td>机械力、压力、振动</td>
+<td>电荷 $Q$ 或电压 $U$</td>
+<td>正压电、逆压电、不能只当普通电池</td>
+</tr>
+</tbody>
+</table>
+<p>磁电式的负号表示楞次定律：感应电压方向总是反抗磁通变化。霍尔式不等于磁电式，霍尔元件即使静止，只要有控制电流和磁场，也可以有输出。</p>
+<h2>霍尔传感器</h2>
+<p><strong>第 40 页｜霍尔效应的方向与基本公式</strong></p>
+<p>在金属或半导体薄片两端通入控制电流 $I$，再在薄片的<strong>垂直方向</strong>施加磁感应强度 $B$，载流子受到洛伦兹力横向偏转，在横向两电极之间形成霍尔电势。也就是说，控制电流方向、磁场方向、霍尔电势方向三者互相垂直。</p>
+<p>$$<br />
+U_H=R_H\frac{I B_\perp}{d}=K_H I B_\perp<br />
+$$</p>
+<ul>
+<li>$U_H$：霍尔电势，单位 V；</li>
+<li>$R_H$：霍尔常数，单位 $\mathrm{m^3/C}$，单载流子模型下 $|R_H|=1/(ne)$；</li>
+<li>$I$：控制电流，单位 A；</li>
+<li>$B_\perp$：垂直于薄片的磁感应强度，单位 T；</li>
+<li>$d$：薄片厚度，单位 m；</li>
+<li>$K_H=R_H/d$：器件灵敏度常数，单位 $\mathrm{V/(A\cdot T)}$。</li>
+</ul>
+<p>课件强调：霍尔常数大小规律取决于载流子浓度。金属自由电子浓度大，$R_H$ 通常较小；半导体载流子浓度低，因此更适合做灵敏霍尔元件。霍尔电势与厚度 $d$ 成反比，所以元件做成薄片。</p>
+<p><strong>例 1｜按公式逐项换单位</strong></p>
+<p>某霍尔片 $K_H=0.020\ \mathrm{V/(A\cdot T)}$，控制电流 $I=5.0\ \mathrm{mA}$，垂直磁场 $B_\perp=0.30\ \mathrm T$。求 $U_H$。</p>
+<ol>
+<li>先换电流：$5.0\ \mathrm{mA}=5.0\times10^{-3}\ \mathrm A$。</li>
+<li>代入：$U_H=0.020\times5.0\times10^{-3}\times0.30$。</li>
+<li>得 $U_H=3.0\times10^{-5}\ \mathrm V=30\ \mu\mathrm V$。</li>
+</ol>
+<p>常见错误是把 mA 当 A，结果会大 1000 倍；或者把与薄片平面平行的磁场也全部算进来。只有垂直分量 $B_\perp$ 产生对应横向霍尔输出。</p>
+<p><strong>例 2｜由输出反求磁场</strong></p>
+<p>某元件 $K_H=0.040\ \mathrm{V/(A\cdot T)}$，$I=10\ \mathrm{mA}$，测得 $U_H=80\ \mu\mathrm V$。先把 $80\ \mu\mathrm V=80\times10^{-6}\ \mathrm V$，再算</p>
+<p>$$<br />
+B_\perp=\frac{U_H}{K_H I}<br />
+=\frac{80\times10^{-6}}{0.040\times0.010}<br />
+=0.20\ \mathrm T.<br />
+$$</p>
+<p>如果把磁场方向反过来，$B_\perp$ 变号，霍尔电压理想情况下也变号；若把控制电流反接，输出同样变号。实际测量还要处理零偏。</p>
+<p><strong>第 41 页｜不等位电势与补偿</strong></p>
+<p>课件把霍尔元件的四个端子分成两对：$1$–$1'$ 是控制电极，通额定控制电流 $I_N$；$2$–$2'$ 是霍尔电极，测横向输出。理想对称时，磁场为零应测到零电压，但电极不完全对称、材料不均匀会产生<strong>不等位电势</strong> $U_0$，对应不等位电阻 $r_0$。</p>
+<ul>
+<li><strong>不等位电势定义</strong>：控制电流为额定值、磁感应强度为零时，霍尔电极之间测到的空载电势。</li>
+<li><strong>不等位电阻</strong>：$r_0=U_0/I_N$。</li>
+<li>常用补偿方法是调节补偿电阻或用电桥把零点调平，再测磁场引起的增量。</li>
+</ul>
+<p><strong>例 3｜先消零偏再读磁场</strong></p>
+<p>某霍尔元件额定控制电流 $I_N=10\ \mathrm{mA}$，磁场为零时测得 $U_0=2.0\ \mathrm{mV}$；加磁场后总读数为 $12.0\ \mathrm{mV}$。已知 $K_HI_N=0.050\ \mathrm{V/T}$。</p>
+<ol>
+<li>不等位电阻：$r_0=0.002/0.010=0.20\ \Omega$。</li>
+<li>先扣除零偏：$U_H=12.0-2.0=10.0\ \mathrm{mV}=0.0100\ \mathrm V$。</li>
+<li>求磁场：$B=U_H/(K_HI_N)=0.0100/0.050=0.20\ \mathrm T$。</li>
+</ol>
+<p>若磁场反向使总读数变为 $-8.0\ \mathrm{mV}$，仍应先用同一零偏定义处理：$U_H=-8.0-2.0=-10.0\ \mathrm{mV}$，所以 $B=-0.20\ \mathrm T$。不要把总读数的绝对值直接代入。</p>
+<p><img src="../assets/%E4%BC%A0%E6%84%9F%E5%99%A805-%E9%9C%8D%E5%B0%94%E6%96%B9%E5%90%91%E4%B8%8E%E8%A1%A5%E5%81%BF.png" alt="传感器05-霍尔方向与补偿.png" /></p>
+<blockquote>
+<p><strong>info：</strong> - 2025 版第 42 页补充：输入、输出电阻怎么分<br />
+控制电极 $1$–$1'$ 一侧是输入端，输入电阻可写成 $r_i=U_{1-1'}/I_N$；霍尔电极 $2$–$2'$ 是输出端，输出电阻要按输出端加测试电流与测得电压定义。题目给出具体接线时，以端子标号和测试电流方向为准，不要把不等位电阻 $r_0$ 当成输出电阻。</p>
+</blockquote>
+<h2>压电式传感器</h2>
+<p><strong>第 42 页｜从霍尔式转入压电式</strong></p>
+<p>压电式传感器以压电效应为基础。它的敏感材料受力后会在表面出现电荷，外接高输入阻抗电路即可把电荷变化读出来。课件这一页主要是章节分界，真正的正、逆压电定义在下一页。</p>
+<p><strong>第 43 页｜正压电效应与逆压电效应</strong></p>
+<ul>
+<li><strong>正压电效应</strong>：对压电材料施加力或应力，材料发生微小极化变化，在电极表面产生电荷；机械量 $\rightarrow$ 电量。</li>
+<li><strong>逆压电效应</strong>：对材料施加电场，材料产生机械变形；电量 $\rightarrow$ 机械量。</li>
+</ul>
+<p>因此压电元件是“双向传感器”：可做力、压力、振动传感器，也可做蜂鸣片、超声换能器和微位移执行器。压电材料有极性，受压和受拉可能产生相反极性的电荷，安装方向与电极极性必须固定。压电元件更适合动态力和振动；静态力会因漏电、绝缘不理想而使电荷逐渐衰减。</p>
+<p><strong>例 4｜正压电输出电荷</strong></p>
+<p>某压电片灵敏度 $d=2.0\ \mathrm{pC/N}$，受到 $F=50\ \mathrm N$ 的力。按题设线性关系 $Q=dF$：</p>
+<p>$$<br />
+Q=2.0\times50=100\ \mathrm{pC}=1.0\times10^{-10}\ \mathrm C.<br />
+$$</p>
+<p>若外接等效电容 $C_a=2.0\ \mathrm{nF}$ 且暂不考虑漏电，开路电压为</p>
+<p>$$<br />
+U=\frac QC=\frac{1.0\times10^{-10}}{2.0\times10^{-9}}<br />
+=0.050\ \mathrm V.<br />
+$$</p>
+<p>实际电压还会受电缆电容、仪表输入电容和漏电影响，因此压电测量通常使用高输入阻抗电荷放大器。</p>
+<p><strong>第 44 页｜电荷源与电压源等效</strong></p>
+<p>课件把压电元件的两种等效方式画清楚：</p>
+<ol>
+<li><strong>电荷源模型</strong>：电荷源 $Q$ 与器件电容 $C_a$ <strong>并联</strong>，端电压满足 $U=Q/C_a$。</li>
+<li><strong>电压源模型</strong>：电压源 $U=Q/C_a$ 与电容 $C_a$ <strong>串联</strong>。</li>
+</ol>
+<p>不要把两种模型的连接关系写反。</p>
+<p><img src="../assets/%E4%BC%A0%E6%84%9F%E5%99%A805-%E5%8E%8B%E7%94%B5%E7%89%87%E4%B8%B2%E5%B9%B6%E8%81%94.png" alt="传感器05-压电片串并联.png" />压电片和测量电缆有电容时，按电荷源看，电荷分配会影响读数；按电压源看，串联电容也会造成分压。</p>
+<p><strong>例 5｜两片同向并联</strong></p>
+<p>两片完全相同的压电片，各自产生 $Q=100\ \mathrm{pC}$，电容均为 $C=1.0\ \mathrm{nF}$，极性同向并联。</p>
+<ul>
+<li>并联后总电荷 $Q'=2Q=200\ \mathrm{pC}$；</li>
+<li>并联后总电容 $C'=2C=2.0\ \mathrm{nF}$；</li>
+<li>电压 $U'=Q'/C'=100\ \mathrm{mV}$，与单片 $U=Q/C=100\ \mathrm{mV}$ 相同。</li>
+</ul>
+<p>并联的主要作用是增加可提供的电荷和等效电容，适合电荷输出需求较大的场景。</p>
+<p><strong>例 6｜两片串联</strong></p>
+<p>仍取两片同样的压电片，但按课件极性串联。串联后可视为</p>
+<p>$$<br />
+Q'=Q,\qquad U'=2U,\qquad C'=\frac C2.<br />
+$$</p>
+<p>单片电压 $U=100\ \mathrm{mV}$，所以串联后 $U'=200\ \mathrm{mV}$，等效电容 $C'=0.5\ \mathrm{nF}$。串联时电荷量不按 2 倍相加，容易把并联结论误套过来。</p>
+<blockquote>
+<p><strong>warning：</strong> - 2025 版石英补充（不把方向图混写）<br />
+石英晶体按规定晶轴方向切片后，受力方向和取电方向决定输出极性与灵敏度。看到“X、Y、Z 轴”题目时，先按题干给出的受力方向、取电极面和切片定义判断；不要把不同教材对纵向、横向的命名混成一个固定口号。考试若只问压电效应本质，写“受力产生电荷、施加电场产生形变”即可。</p>
+</blockquote>
+<h2>章末自测</h2>
+<ul>
+<li>[ ] 1. 霍尔效应中控制电流、磁场、霍尔电势的方向关系是什么？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 1 题<br />
+三者两两垂直；具体正负按载流子类型、右手定则和端子定义判断。</p>
+</blockquote>
+<ul>
+<li>[ ] 2. 写出霍尔电势的两种常用表达式，并说明 $B$ 应取哪一部分。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 2 题<br />
+$U_H=R_HIB_\perp/d=K_HIB_\perp$；$B$ 应取垂直薄片的分量，不是任意方向的总磁场。</p>
+</blockquote>
+<ul>
+<li>[ ] 3. $K_H=0.020\ \mathrm{V/(A\cdot T)}$，$I=5$ mA，$B=0.3$ T，求 $U_H$。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 3 题<br />
+$I=0.005$ A；$U_H=0.020\times0.005\times0.3=3.0\times10^{-5}$ V，即 $30\ \mu$V。</p>
+</blockquote>
+<ul>
+<li>[ ] 4. 单载流子模型下，载流子浓度增大，霍尔常数如何变？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 4 题<br />
+$|R_H|=1/(ne)$，所以载流子浓度 $n$ 越大，霍尔常数绝对值越小。</p>
+</blockquote>
+<ul>
+<li>[ ] 5. 额定电流 20 mA、零磁场输出 1 mV，求不等位电阻 $r_0$。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 5 题<br />
+$r_0=U_0/I_N=0.001/0.020=0.05\ \Omega$。</p>
+</blockquote>
+<ul>
+<li>[ ] 6. 零偏 1 mV，加磁场后总读数 9 mV，灵敏度 $K_HI=0.040$ V/T，求磁场。</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 6 题<br />
+$U_H=9-1=8$ mV；$B=0.008/0.040=0.20$ T。</p>
+</blockquote>
+<ul>
+<li>[ ] 7. 正压电效应和逆压电效应分别是什么？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 7 题<br />
+正压电：受力产生电荷；逆压电：施加电场产生形变。</p>
+</blockquote>
+<ul>
+<li>[ ] 8. 压电灵敏度 $3$ pC/N，受力 $20$ N，产生多少电荷？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 8 题<br />
+$Q=dF=3\times20=60$ pC。</p>
+</blockquote>
+<ul>
+<li>[ ] 9. 电荷源等效电路中，电荷源与电容如何连接？端电压是多少？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 9 题<br />
+并联；$U=Q/C_a$。</p>
+</blockquote>
+<ul>
+<li>[ ] 10. 两片同向并联，各有 $Q,C$，合成后的 $Q',U',C'$ 是什么？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 10 题<br />
+$Q'=2Q,\ U'=U,\ C'=2C$。</p>
+</blockquote>
+<ul>
+<li>[ ] 11. 两片按课件串联，各有 $Q,C,U=Q/C$，合成后的 $Q',U',C'$ 是什么？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 11 题<br />
+$Q'=Q,\ U'=2U,\ C'=C/2$。</p>
+</blockquote>
+<ul>
+<li>[ ] 12. 为什么压电元件适合动态力而不适合长期静态力测量？</li>
+</ul>
+<blockquote>
+<p><strong>success：</strong> - 第 12 题<br />
+漏电和绝缘不理想会使电荷随时间衰减，静态力的输出逐渐漂移；动态力变化快，信号更容易保持和测出。</p>
+</blockquote>
+<hr />
+<p>← 第四章 光电式传感器</p>
+</article><nav class='note-nav'><a href='../index.html'>← 返回复习首页</a> · <a href='04.html'>上一章</a> · <a href='06.html'>下一章</a></nav></main><footer>逐页讲解依据本机复习课件整理；本页不包含账号信息。</footer></body></html>
