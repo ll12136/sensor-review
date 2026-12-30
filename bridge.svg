@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 265" width="500" height="265" role="img" aria-labelledby="title desc">
+  <title id="title">第 10 题：差动全桥的接线</title>
+  <desc id="desc">左端电位为 4 伏，右端为 0 伏。上支路 R1 增、R4 减，下支路 R2 减、R3 增，输出为上方 A 点减下方 B 点。</desc>
+  <rect width="500" height="265" rx="15" fill="#f3f9f7"/>
+  <g stroke="#275361" stroke-width="2.7" fill="none" stroke-linejoin="round">
+    <path d="M45 132H89L250 34 411 132 250 230 89 132M411 132H455"/>
+    <path d="M250 34V58M250 230V207" stroke-dasharray="4 4"/>
+    <g fill="#08766a" stroke="#08766a"><circle cx="89" cy="132" r="4"/><circle cx="411" cy="132" r="4"/><circle cx="250" cy="34" r="4"/><circle cx="250" cy="230" r="4"/></g>
+    <g fill="#d6ece7" stroke="#08766a">
+      <rect x="-35" y="-9" width="70" height="18" transform="translate(169.5 83) rotate(-31.34)"/>
+      <rect x="-35" y="-9" width="70" height="18" transform="translate(330.5 181) rotate(-31.34)"/>
+    </g>
+    <g fill="#ffe5cf" stroke="#ad4c1d">
+      <rect x="-35" y="-9" width="70" height="18" transform="translate(330.5 83) rotate(31.34)"/>
+      <rect x="-35" y="-9" width="70" height="18" transform="translate(169.5 181) rotate(31.34)"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" fill="#163e50">
+    <text x="48" y="119">4 V</text><text x="453" y="119">0 V</text>
+    <text x="250" y="81">A (+)</text><text x="250" y="197">B (−)</text>
+    <text x="250" y="140" font-size="22">U₀ = V<tspan font-size="14" dy="4">A</tspan><tspan dy="-4"> − V</tspan><tspan font-size="14" dy="4">B</tspan></text>
+    <g fill="#056b5e"><text x="125" y="53">R₁ + ΔR</text><text x="371" y="225">R₃ + ΔR</text></g>
+    <g fill="#984018"><text x="369" y="53">R₄ − ΔR</text><text x="126" y="225">R₂ − ΔR</text></g>
+  </g>
+</svg>
